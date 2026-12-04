@@ -1,0 +1,18 @@
+#!/usr/bin/make -f
+
+# Uncomment this to turn on verbose mode.
+#export DH_VERBOSE=1
+
+export DH_GOLANG_INSTALL_EXTRA := \
+    default.yaml
+
+%:
+	dh $@ --builddirectory=_build --buildsystem=golang
+
+override_dh_auto_build:
+	dh_auto_build -- $(BUILDFLAGS)
+	# Rename the binary to match the debian package.
+	mv -v _build/bin/ergo _build/bin/ergochat
+
+override_dh_auto_install:
+	dh_auto_install -- --no-source

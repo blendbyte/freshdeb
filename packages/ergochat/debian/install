@@ -1,0 +1,3 @@
+debian/ircd.yaml  etc/ergochat/
+ergo.motd         etc/ergochat/
+languages/*.json  usr/share/ergochat/languages/

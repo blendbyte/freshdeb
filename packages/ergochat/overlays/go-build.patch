@@ -1,0 +1,114 @@
+diff -ruN a/debian/NEWS b/debian/NEWS
+--- a/debian/NEWS
++++ b/debian/NEWS
+@@ -0,0 +1,16 @@
++ergochat (2.19.1-1) unstable; urgency=medium
++
++  freshdeb: this package is built like upstream's release binaries, with
++  every optional feature: MySQL, PostgreSQL and SQLite as persistent
++  history backends, and Unicode casemappings (server.casemapping).
++  Debian's and Ubuntu's ergochat packages include none of them.
++
++  Ergo 2.19 changes the extjwt configuration block in
++  /etc/ergochat/ircd.yaml: it takes "algorithm" (hmac, rsa or eddsa) and
++  "key" or "key-file" instead of "secret" and "rsa-private-key-file".
++  If you use extjwt, add the new keys next to the old ones before
++  upgrading. JWTs for SASL IRCV3BEARER now need an expiration time.
++  Upstream's changelog (/usr/share/doc/ergochat/changelog.gz) has the
++  details.
++
++ -- freshdeb <packages@freshdeb.com>  Fri, 04 Dec 2026 12:00:00 +0000
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control
++++ b/debian/control
+@@ -6,26 +6,6 @@
+ Build-Depends:
+  debhelper-compat (= 13),
+  dh-sequence-cruft,
+- dh-sequence-golang,
+- golang-any,
+- golang-code.cloudfoundry-bytefmt-dev,
+- golang-github-docopt-docopt-go-dev,
+- golang-github-emersion-go-msgauth-dev,
+- golang-github-go-sql-driver-mysql-dev,
+- golang-github-gofrs-flock-dev,
+- golang-github-golang-jwt-jwt-v5-dev,
+- golang-github-gorilla-websocket-dev,
+- golang-github-jackc-pgx-v5-dev,
+- golang-github-okzk-sdnotify-dev,
+- golang-github-tidwall-buntdb-dev,
+- golang-github-xdg-go-pbkdf2-dev,
+- golang-github-xdg-go-scram-dev,
+- golang-golang-x-crypto-dev,
+- golang-golang-x-term-dev,
+- golang-golang-x-text-dev,
+- golang-gopkg-yaml.v2-dev,
+- golang-modernc-sqlite-dev,
+-Testsuite: autopkgtest-pkg-go
+ Standards-Version: 4.7.4
+ Vcs-Browser: https://salsa.debian.org/go-team/packages/ergochat
+ Vcs-Git: https://salsa.debian.org/go-team/packages/ergochat.git
+@@ -41,8 +21,6 @@
+  ${shlibs:Depends},
+ Suggests:
+  ergochat-ldap,
+-Static-Built-Using:
+- ${misc:Static-Built-Using},
+ Description: Modern IRC server (daemon/ircd) written in Go
+  Ergo (formerly known as Oragono) is a modern IRC server written in Go.
+  Its core design principles are:
+diff -ruN a/debian/rules b/debian/rules
+--- a/debian/rules
++++ b/debian/rules
+@@ -1,18 +1,42 @@
+ #!/usr/bin/make -f
++include /usr/share/dpkg/pkg-info.mk
+ 
+-# Uncomment this to turn on verbose mode.
+-#export DH_VERBOSE=1
++# freshdeb: built with a pinned Go toolchain and vendored, checksum-verified
++# modules instead of dh-golang and Debian's golang-* packages, which older
++# releases don't have, like upstream's release binaries: static, with every
++# optional feature (upstream's default build tags) and the version and commit
++# from the linker. The toolchain, offline mode (GOFLAGS=-mod=vendor,
++# GOPROXY=off) and caches come from the build environment.
++export CGO_ENABLED := 0
+ 
+-export DH_GOLANG_INSTALL_EXTRA := \
+-    default.yaml
++BUILDTAGS := i18n mysql postgresql sqlite
++# The upstream commit, from the changelog entry freshdeb adds.
++REVISION  := $(shell sed -n '1,/^ -- /s/.*(commit \([0-9a-f]\{40\}\)).*/\1/p' debian/changelog)
++BUILDFLAGS = -trimpath -tags "$(BUILDTAGS)" \
++  -ldflags "-s -w -X main.version=$(DEB_VERSION_UPSTREAM) -X main.commit=$(REVISION)"
+ 
+ %:
+-	dh $@ --builddirectory=_build --buildsystem=golang
++	dh $@
++
++override_dh_auto_configure:
+ 
+ override_dh_auto_build:
+-	dh_auto_build -- $(BUILDFLAGS)
+-	# Rename the binary to match the debian package.
+-	mv -v _build/bin/ergo _build/bin/ergochat
++	go version
++	# The binary is named after the Debian package.
++	go build $(BUILDFLAGS) -o _build/bin/ergochat .
++
++# Upstream's unit tests, as its "make test" runs them (with every tag).
++override_dh_auto_test:
++ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
++	go test -tags "$(BUILDTAGS)" ./...
++	_build/bin/ergochat --version | grep -qx 'ergo-$(DEB_VERSION_UPSTREAM)'
++endif
+ 
+ override_dh_auto_install:
+-	dh_auto_install -- --no-source
++	install -D -m 0755 _build/bin/ergochat debian/ergochat/usr/bin/ergochat
++
++# Stripped Go binary: nothing for dwz to compress.
++override_dh_dwz:
++
++override_dh_auto_clean:
++	rm -rf _build
