@@ -223,6 +223,14 @@ Every build is versioned `[epoch:]<upstream>-<revision>+freshdeb~<deb12|deb13|ub
 - Published versions are immutable. Re-running a release never replaces an existing file.
 - Before building, the version guard compares against everything the distribution ships for that codename. If the distro has the same or a newer version, the build is skipped and nothing is published there.
 
+### NEWS
+
+apt-listchanges shows `debian/NEWS` before an upgrade goes ahead, so an entry there is for what users have to know or do: something stops starting, a default changes behaviour, a flag or config key goes away, data can't go back to the older version. Release notes, fixes and new features aren't NEWS; upstream's changelog has them, and `debian/changelog` gets its entry from the build.
+
+- Write the entry in the change that brings it, usually the PR for the new upstream release: check upstream's release notes for breaking changes before merging one.
+- Version the entry by the release that brings the change (`prometheus (3.0.0-1)`), so users upgrading from any older version see it, start it with `freshdeb:`, say what to do, and sign it `freshdeb <packages@freshdeb.com>`.
+- Fixing or adding NEWS later is a packaging change and needs a new revision. Don't rebuild for NEWS alone: fold it into the package's next release.
+
 ## Packaging from Debian
 
 1. Find the package on salsa.debian.org (or Ubuntu's Launchpad git if Debian doesn't have it). Copy `debian/` from the newest upload that matches your newest track, and record the commit in `packaging.ref`.
