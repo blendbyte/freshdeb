@@ -1,0 +1,169 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Source: https://github.com/ergochat/ergo
+Upstream-Name: ergo
+Upstream-Contact: Shivaram Lingamneni <slingamn@cs.stanford.edu>
+Files-Excluded:
+ vendor/code.cloudfoundry.org/bytefmt
+ vendor/filippo.io/edwards25519
+ vendor/github.com/docopt/docopt-go
+ vendor/github.com/dustin/go-humanize
+ vendor/github.com/emersion/go-msgauth
+ vendor/github.com/gofrs/flock
+ vendor/github.com/golang-jwt/jwt
+ vendor/github.com/google/uuid
+ vendor/github.com/gorilla/websocket
+ vendor/github.com/go-sql-driver/mysql
+ vendor/github.com/jackc/pgpassfile
+ vendor/github.com/jackc/pgservicefile
+ vendor/github.com/jackc/pgx
+ vendor/github.com/jackc/puddle
+ vendor/github.com/mattn/go-isatty
+ vendor/github.com/ncruces/go-strftime
+ vendor/github.com/okzk/sdnotify
+ vendor/github.com/remyoudompheng/bigfft
+ vendor/github.com/tidwall/btree
+ vendor/github.com/tidwall/buntdb
+ vendor/github.com/tidwall/gjson
+ vendor/github.com/tidwall/grect
+ vendor/github.com/tidwall/match
+ vendor/github.com/tidwall/pretty
+ vendor/github.com/tidwall/rtred
+ vendor/github.com/tidwall/tinyqueue
+ vendor/github.com/xdg-go/pbkdf2
+ vendor/github.com/xdg-go/scram
+ vendor/golang.org/x/crypto
+ vendor/golang.org/x/exp
+ vendor/golang.org/x/sync
+ vendor/golang.org/x/sys
+ vendor/golang.org/x/term
+ vendor/golang.org/x/text
+ vendor/gopkg.in/yaml.v2
+ vendor/modernc.org/libc
+ vendor/modernc.org/memory
+ vendor/modernc.org/sqlite
+
+Files: *
+Copyright: 2012-2014 Jeremy Latt <jeremy.latt@gmail.com>
+           2014-2015 Edmund Huber <me@ehuber.info>
+           2016-2021 Daniel Oaks <daniel@danieloaks.net>
+           2017-2025 Shivaram Lingamneni <slingamn@cs.stanford.edu>
+           2019-2024 Simon Ser <contact@emersion.fr>
+           2019-2022 Frode Aannevik, Max Mazurov
+           2017 Euan Kemp
+           2014 Kevin Wallace <kevin@pentabarf.net>
+           2009-2010 The Go Authors
+License: Expat
+
+Files: irc/migrations/sha256.go irc/migrations/sha256block.go
+Copyright: 2009 The Go Authors
+License: BSD-3-clause
+
+Files: vendor/github.com/ergochat/confusables/*
+Copyright: 2013 Michael Tibben
+           2014 Filippo Valsorda
+License: BSD-3-clause
+Comment: Vendored fork of https://github.com/mtibben/confusables
+
+Files: vendor/github.com/ergochat/go-ident/*
+Copyright: 2013 Dominik Honnef
+License: Expat
+Comment: Vendored fork of https://github.com/dominikh/go-ident
+
+Files: vendor/github.com/ergochat/irc-go/*
+Copyright: 2016-2021 Daniel Oaks <daniel@danieloaks.net>
+           2018-2021 Shivaram Lingamneni <slingamn@cs.stanford.edu>
+License: Expat
+Comment: Libraries developed by the same authors for this package
+
+Files: vendor/github.com/ergochat/webpush-go/v2/*
+Copyright: 2016 Ethan Holmes
+License: Expat
+Comment: Vendored fork of https://github.com/SherClockHolmes/webpush-go
+
+Files: vendor/github.com/GehirnInc/crypt/*
+Copyright: 2012 Jeramey Crawford <jeramey@antihe.ro>
+           2013 Jonas mg.
+           2015 Kohei YOSHIDA
+License: BSD-2-clause
+Comment: Vendored library not worthy of a separate package
+
+Files: vendor/modernc.org/mathutil/*
+Copyright: 2014 The mathutil Authors
+License: BSD-3-clause
+Comment: Vendored library not yet packaged in Debian
+
+Files: debian/*
+Copyright: 2025 Martina Ferrari <tina@debian.org>
+License: Expat
+Comment: Debian packaging is licensed under the same terms as upstream
+
+License: BSD-2-clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are
+ met:
+ .
+   * Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+ .
+   * Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in
+     the documentation and/or other materials provided with the
+     distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-3-clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are
+ met:
+ .
+    * Redistributions of source code must retain the above copyright
+ notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above
+ copyright notice, this list of conditions and the following disclaimer
+ in the documentation and/or other materials provided with the
+ distribution.
+    * Neither the name of Google Inc. nor the names of its
+ contributors may be used to endorse or promote products derived from
+ this software without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: Expat
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in all
+ copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.

@@ -1,0 +1,32 @@
+# Ergo IRC server (https://ergo.chat), Debian's packaging (go-team), built like upstream's release binaries.
+
+name: ergochat
+description: "Ergo IRC server (ircd with integrated services and bouncer)"
+homepage: https://ergo.chat
+
+upstream:
+  git: https://github.com/ergochat/ergo.git
+  tag_regex: '^v(?P<version>\d+\.\d+\.\d+)$'
+
+packaging:
+  origin: https://salsa.debian.org/go-team/packages/ergochat.git
+  ref: d69599c716a5c9acefdc767c4c028f8cd359ba84  # 2.18.0+ds-1 plus salsa CI, unstable
+
+# Upstream supports only its latest release.
+tracks:
+  main:
+    tag: "v2.19.1"
+    commit: 63c743a70644f0f19109508ade8580bf37f7d23d
+    revision: 1
+    go: "1.26.11"  # upstream's release build: Go 1.26.5; go.mod: go 1.26
+
+overlays:
+  # Pinned Go toolchain and vendored modules instead of dh-golang, with upstream's
+  # build tags (Debian builds without MySQL, PostgreSQL, SQLite and i18n); NEWS says so.
+  - patch: overlays/go-build.patch
+  # Translations: Debian installs their strings but not the metadata (*.lang.yaml) Ergo loads them by,
+  # so none loaded. Upstream's release tarballs ship both.
+  - patch: overlays/languages.patch
+  # jammy has no dh-cruft: purge /var/lib/ergochat from postrm instead.
+  - patch: overlays/jammy-no-dh-cruft.patch
+    codenames: [jammy]
