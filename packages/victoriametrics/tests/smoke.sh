@@ -103,12 +103,12 @@ EOF
     || { cat "$work/unittest.log" >&2; exit 1; }
 
 echo "vmbackup and vmrestore round-trip a snapshot"
-reply="$(curl -fsS "$VM/snapshot/create")"
+reply="$(curl -fsS -X POST "$VM/snapshot/create")"
 snapshot="$(sed -n 's/.*"snapshot":"\([^"]*\)".*/\1/p' <<<"$reply")"
 [[ -n "$snapshot" ]] || { echo "no snapshot: $reply" >&2; exit 1; }
 vmbackup -storageDataPath=/var/lib/victoria-metrics -snapshotName="$snapshot" \
     -dst="fs://$work/backup" >"$work/vmbackup.log" 2>&1 || { cat "$work/vmbackup.log" >&2; exit 1; }
-curl -fsS "$VM/snapshot/delete?snapshot=$snapshot" >/dev/null
+curl -fsS --data-urlencode "snapshot=$snapshot" "$VM/snapshot/delete" >/dev/null
 vmrestore -src="fs://$work/backup" -storageDataPath="$work/restored" >"$work/vmrestore.log" 2>&1 \
     || { cat "$work/vmrestore.log" >&2; exit 1; }
 victoria-metrics -storageDataPath="$work/restored" -httpListenAddr=127.0.0.1:18428 >"$work/restored.log" 2>&1 &

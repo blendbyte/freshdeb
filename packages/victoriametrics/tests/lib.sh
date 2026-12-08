@@ -53,11 +53,12 @@ stop_vm() {
 }
 
 # write_samples [url] < text: samples in Prometheus' text format (timestamps
-# in milliseconds), made searchable right away.
+# in milliseconds), made searchable right away. Since 1.158 the state-changing
+# endpoints (force_flush, snapshots) refuse GET; older versions take any method.
 write_samples() {
     local url="${1:-$VM}"
     curl -fsS --data-binary @- "$url/api/v1/import/prometheus"
-    curl -fsS "$url/internal/force_flush" >/dev/null
+    curl -fsS -X POST "$url/internal/force_flush" >/dev/null
 }
 
 # value <query> [time] [url]: the instant query's single value, or nothing.
@@ -75,7 +76,7 @@ expect_value() {
     for _ in $(seq 1 60); do
         got="$(value "$1" "${3:-}" "${4:-$VM}")"
         [[ "$got" == "$2" ]] && return 0
-        curl -fsS "${4:-$VM}/internal/force_flush" >/dev/null 2>&1 || true
+        curl -fsS -X POST "${4:-$VM}/internal/force_flush" >/dev/null 2>&1 || true
         sleep 0.5
     done
     echo "$1${3:+ at $3}: expected $2, got '${got}'" >&2
