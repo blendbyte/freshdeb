@@ -127,7 +127,7 @@ diff -ruN a/debian/NEWS b/debian/NEWS
 +  back: since 1.90 the distributions' versions refuse it ("unexpected number
 +  of substrings in the part name"), and since 1.92 they would lose index
 +  entries. Take a backup before upgrading if you might want to downgrade:
-+  curl http://localhost:8428/snapshot/create, then vmbackup.
++  curl -X POST http://localhost:8428/snapshot/create, then vmbackup.
 +
 +  Command-line flags that no longer exist, so the service won't start with
 +  them in ARGS (/etc/default/victoria-metrics):
