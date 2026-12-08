@@ -18,15 +18,15 @@ tracks:
     tag: "v17.0.2"
     commit: eea4b0052f24f5ee986b46c00ebf30bdbbf654cb
     sha256: 5b08f6c24819aeb62b80f2f50f989cfcdfde0a8887f66438cbf32b556b1b6efb
-    revision: 1
-    go: "1.26.11"  # go.mod: toolchain go1.26.10
+    revision: 2
+    go: "1.26.12"  # go.mod: toolchain go1.26.10
   lts:
     line: "15"  # current LTS; move to 19 (April 2027) in a PR
     tag: "v15.0.12"
     commit: 94c6cd65f5c25043e5c9fdb9328d1b8d3f89941a
     sha256: 56b9c5f7e0fd8dcbfe30e3ac2f023f96665dd84fcf290ef3fdcff4714aeeeff8
-    revision: 1
-    go: "1.26.11"  # go.mod: toolchain go1.26.10
+    revision: 2
+    go: "1.26.12"  # go.mod: toolchain go1.26.10
     eol: 2027-07-15
 
 overlays:

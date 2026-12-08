@@ -17,8 +17,8 @@ tracks:
   main:
     tag: "v2.19.1"
     commit: 63c743a70644f0f19109508ade8580bf37f7d23d
-    revision: 1
-    go: "1.26.11"  # upstream's release build: Go 1.26.5; go.mod: go 1.26
+    revision: 2
+    go: "1.26.12"  # upstream's release build: Go 1.26.5; go.mod: go 1.26
 
 overlays:
   # Pinned Go toolchain and vendored modules instead of dh-golang, with upstream's

@@ -27,8 +27,8 @@ tracks:
     line: "3.13" # supported until 2027-07-31
     tag: "v3.13.6"
     commit: 4f35c36be6cf41ae6d414340bc0c40ffb049a909
-    revision: 1
-    go: "1.26.11" # what upstream's release build uses (.promu.yml: go 1.26)
+    revision: 2
+    go: "1.26.12" # what upstream's release build uses (.promu.yml: go 1.26)
     patches: patches/lts
     assets:
       web-ui: f1eaa91061f3ab32cd4698a59bd7af913882d685916a1f4fb963274da1d660aa

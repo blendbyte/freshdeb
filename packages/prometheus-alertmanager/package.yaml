@@ -16,8 +16,8 @@ tracks:
   main:
     tag: "v0.35.1"
     commit: cc2a702d3833dcdb115465827b2820cdef8a0a38
-    revision: 1
-    go: "1.26.11" # what upstream's release build uses (.promu.yml: go 1.26; go.mod: go 1.25.0)
+    revision: 2
+    go: "1.26.12" # what upstream's release build uses (.promu.yml: go 1.26; go.mod: go 1.25.0)
     patches: patches/main # Debian's 0003 (Debian defaults; amtool also reads upstream's config paths) and a compat patch for Debian's --web.ui-path flag
     assets:
       web-ui: c1d5fc13bcfe8acac52993ce77378f60507c04a933182feb99524f948d6b1dd4
