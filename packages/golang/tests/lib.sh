@@ -10,8 +10,10 @@ MINOR="${EXPECTED%.*}"
 # shellcheck disable=SC2034
 GOROOT_EXPECTED="/usr/lib/go-$MINOR"
 
-# A C compiler for cgo; the test containers don't have one.
-command -v gcc >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -qq gcc libc6-dev >/dev/null
+# A C compiler and libc headers for cgo; the test containers don't have them.
+# Always both: golang-1.XX-go's Recommends may bring gcc without libc6-dev,
+# which apt skips when it needs a newer libc6 than the image has.
+DEBIAN_FRONTEND=noninteractive apt-get install -y -qq gcc libc6-dev >/dev/null
 
 # offline <command...>: run with nothing leaving the container: no module
 # proxy, no toolchain downloads.
