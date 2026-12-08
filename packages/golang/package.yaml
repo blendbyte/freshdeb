@@ -35,9 +35,9 @@ tracks:
     patches: patches/1.27  # none of Debian's (test skips for architectures we don't build)
     eol: 2027-08-31  # estimate: until Go 1.29 is out (August 2027); set the real date then
   "1.26":
-    tag: "go1.26.11"
-    commit: 26b4433366fce47e480679e0b5a30222b63996e0
-    sha256: d44101b0ff27ed2a4c75ad46c17b9c74359209e2eb2ca7c9df6cb4fdb68e1969
+    tag: "go1.26.12"
+    commit: 2bab7dd73239631ce4e03c3bc847163ac9c931e9
+    sha256: 7ba849c2d7d0c485c79be44670a3693106e6c16adb373d8d50f92f5bd1003c01
     revision: 1
     go: "1.26.10"  # bootstrap; Go 1.26 needs go1.24.6 or newer
     patches: patches/1.26

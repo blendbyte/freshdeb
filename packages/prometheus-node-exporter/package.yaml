@@ -16,8 +16,8 @@ tracks:
   main:
     tag: "v1.13.1"
     commit: 0192dd896337e6eeb5935024cd5d8aec431caf3a
-    revision: 1
-    go: "1.26.11"  # upstream's release build: Go 1.26 (.promu.yml); go.mod: go 1.25.0
+    revision: 2
+    go: "1.26.12"  # upstream's release build: Go 1.26 (.promu.yml); go.mod: go 1.25.0
     patches: patches/main  # Debian's 0001 reduced to the textfile directory; 0002 (kingpin import path) and 0003 (in 1.12) dropped
 
 overlays:

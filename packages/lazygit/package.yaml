@@ -13,8 +13,8 @@ tracks:
   main:
     tag: "v0.67.0"
     commit: 22173ce7dd3b29cb1c78dee762666de5b243f0e2
-    revision: 1
-    go: "1.26.11" # what upstream's release build uses (release.yml: go 1.26.x; go.mod: go 1.26.0)
+    revision: 2
+    go: "1.26.12" # what upstream's release build uses (release.yml: go 1.26.x; go.mod: go 1.26.0)
     patches: patches/main # empty: Debian's patches port lazygit to Debian's library packages
 overlays:
   # Pinned Go toolchain and vendored modules instead of dh-golang (all releases).
