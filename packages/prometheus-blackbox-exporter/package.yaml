@@ -16,8 +16,8 @@ tracks:
   main:
     tag: "v0.30.0"
     commit: 7e14eb2dbd65c994e7246622061ff61a33f942d2
-    revision: 1
-    go: "1.27.4"  # upstream's release build: Go 1.27 (.promu.yml); go.mod: go 1.26.0
+    revision: 2
+    go: "1.27.5"  # upstream's release build: Go 1.27 (.promu.yml); go.mod: go 1.26.0
     patches: patches/main  # none of Debian's: 0001/0003 (tests needing ::1) are skipped as in upstream's CI, 0004/0005 (import paths for Debian's libraries) not needed
 
 overlays:

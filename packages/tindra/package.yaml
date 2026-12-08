@@ -16,7 +16,7 @@ tracks:
   main:
     tag: "v1.8.1"
     commit: 4894cb810fde0b10cd39d781ce29c215e51fcb44
-    revision: 1
-    go: "1.27.4" # go.mod: go 1.27.3; upstream's release build uses go.mod's version
+    revision: 2
+    go: "1.27.5" # go.mod: go 1.27.3; upstream's release build uses go.mod's version
     assets:
       web-ui: 02886a59499d106fc65090cedbf5ff363a1f07323e70233989f4535eb350ffc2 # also in upstream's SHA256SUMS
