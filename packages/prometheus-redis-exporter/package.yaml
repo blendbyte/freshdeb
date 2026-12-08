@@ -13,8 +13,8 @@ tracks:
   main:
     tag: "v1.99.0"
     commit: be1ea15b0c57af5d905edd33f4cd452e829bc5c0
-    revision: 1
-    go: "1.27.4" # upstream's release build: Go 1.27 (release workflow); go.mod: go 1.26.0
+    revision: 2
+    go: "1.27.5" # upstream's release build: Go 1.27 (release workflow); go.mod: go 1.26.0
 overlays:
   # Pinned Go toolchain and vendored modules instead of dh-golang (all releases).
   - patch: overlays/go-build.patch
