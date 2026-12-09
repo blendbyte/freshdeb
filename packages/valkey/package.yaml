@@ -41,8 +41,8 @@ tracks:
     eol: 2030-03-31
     patches: patches/8.1  # from Debian 8.1.4+dfsg1-2, CVE patches dropped (upstream)
   "8.0":
-    tag: "8.0.13"
-    commit: 668bf64ed3d6b627daa5feee7341a881375e4b0f
+    tag: "8.0.14"
+    commit: 608375385d9c92fc46ceee88ed0c0ed9127aa777
     revision: 1
     eol: 2027-09-15
     patches: patches/8.0  # from Debian 8.0.2+dfsg1-1
