@@ -23,8 +23,8 @@ tracks:
     eol: 2031-11-19
     patches: patches/9.2
   "9.1":
-    tag: "9.1.4"
-    commit: 8efb5bb3dd3b69f707777352a105bbea911affd3
+    tag: "9.1.5"
+    commit: 0c5bff54799b795a4c8c960a93a54febaa907ed2
     revision: 1
     eol: 2031-05-19
     patches: patches/9.1
