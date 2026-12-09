@@ -11,9 +11,9 @@ packaging:
   ref: 0107a8fe07db38bfa110b468256a41c246f7a19f # 1.75.2-2, unstable
 tracks:
   main:
-    tag: "v1.76.0"
-    commit: e982ff36668f5130d94b4f70409babb3d964df42
-    revision: 3
+    tag: "v1.76.1"
+    commit: 90b51bb9bccc1df9ab0edb9524b30345315ab00b
+    revision: 1
     go: "1.26.12" # upstream's go.mod: go 1.26.0; newest 1.26.x
     patches: patches/main # from Debian's: 0004 (manpage), none of the backend exclusions; ours: 0101 (no selfupdate page)
 overlays:
