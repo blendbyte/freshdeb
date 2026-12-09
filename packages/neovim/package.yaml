@@ -15,8 +15,8 @@ packaging:
 # The bundled versions come with each release (cmake.deps/deps.txt); only the hook's skip list is kept by hand.
 tracks:
   main:
-    tag: "v0.12.7"
-    commit: 96097f57c767ade032da024a1be55686e8c4badd
+    tag: "v0.13.0"
+    commit: 16d7f0183c8213197910de9c444f7e918d30cf30
     revision: 1
 
 overlays:
