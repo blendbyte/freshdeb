@@ -17,8 +17,8 @@ packaging:
 # New minor: watch.yml copies the newest patch set; check Debian's packaging for the line and set eol before merging.
 tracks:
   "9.2":
-    tag: "9.2.1"
-    commit: d1a551720f5feb1a2ff5b9a7b5e22520ae77eeef
+    tag: "9.2.2"
+    commit: c949477343c6fcdd984530d905f8b73f35951da8
     revision: 1
     eol: 2031-11-19
     patches: patches/9.2
