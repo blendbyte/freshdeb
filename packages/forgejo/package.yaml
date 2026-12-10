@@ -22,10 +22,10 @@ tracks:
     go: "1.26.12"  # go.mod: toolchain go1.26.10
   lts:
     line: "15"  # current LTS; move to 19 (April 2027) in a PR
-    tag: "v15.0.12"
-    commit: 94c6cd65f5c25043e5c9fdb9328d1b8d3f89941a
-    sha256: 56b9c5f7e0fd8dcbfe30e3ac2f023f96665dd84fcf290ef3fdcff4714aeeeff8
-    revision: 2
+    tag: "v15.0.13"
+    commit: f0789604ee887183495d144f2792102c80bcf5ef
+    sha256: 1bc3ab087f26103c64441b44a4366e47bb56ea912db3eaaa17f36f239f472150
+    revision: 1
     go: "1.26.12"  # go.mod: toolchain go1.26.10
     eol: 2027-07-15
 
