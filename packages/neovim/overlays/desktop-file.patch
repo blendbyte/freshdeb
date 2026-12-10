@@ -1,0 +1,21 @@
+diff -ruN a/debian/neovim-runtime.install b/debian/neovim-runtime.install
+--- a/debian/neovim-runtime.install
++++ b/debian/neovim-runtime.install
+@@ -1,5 +1,5 @@
+ usr/share/locale
+ usr/share/man/man1/nvim.1
+ usr/share/nvim/
+-usr/share/applications/nvim.desktop
++usr/share/applications/org.neovim.nvim.desktop
+ usr/share/icons/hicolor/128x128/apps/nvim.png
+diff -ruN a/debian/neovim-runtime.lintian-overrides b/debian/neovim-runtime.lintian-overrides
+--- a/debian/neovim-runtime.lintian-overrides
++++ b/debian/neovim-runtime.lintian-overrides
+@@ -1,6 +1,6 @@
+ # neovim package contains nvim binary and desktop file has TryExec field set so
+ # it doesn't show up if nvim isn't present
+-desktop-command-not-in-package nvim [usr/share/applications/nvim.desktop]
++desktop-command-not-in-package nvim [usr/share/applications/org.neovim.nvim.desktop]
+ # Nvim help files
+ package-contains-documentation-outside-usr-share-doc [usr/share/nvim/runtime/doc/*]
+ package-contains-documentation-outside-usr-share-doc [usr/share/nvim/runtime/pack/dist/opt/*/doc/*]

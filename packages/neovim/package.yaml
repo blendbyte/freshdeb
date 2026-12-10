@@ -22,6 +22,8 @@ tracks:
 overlays:
   # Bundled dependencies instead of system libraries (all releases).
   - patch: overlays/bundled-deps.patch
+  # 0.13 installs the desktop file as org.neovim.nvim.desktop instead of nvim.desktop.
+  - patch: overlays/desktop-file.patch
 
 build:
   # Downloads and verifies the bundled dependencies listed in upstream's
