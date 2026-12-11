@@ -15,10 +15,10 @@ packaging:
 
 tracks:
   main:  # every release; a new major every three months
-    tag: "v17.0.2"
-    commit: eea4b0052f24f5ee986b46c00ebf30bdbbf654cb
-    sha256: 5b08f6c24819aeb62b80f2f50f989cfcdfde0a8887f66438cbf32b556b1b6efb
-    revision: 2
+    tag: "v17.0.3"
+    commit: 7dece448dc40635c5cd94757a811092ce8631009
+    sha256: 0d280c62a81afe013526093d5189e343453b983493374f9f6f10d820115ebdda
+    revision: 1
     go: "1.26.12"  # go.mod: toolchain go1.26.10
   lts:
     line: "15"  # current LTS; move to 19 (April 2027) in a PR
