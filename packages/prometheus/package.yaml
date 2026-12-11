@@ -16,13 +16,13 @@ packaging:
 # tag, commit, go and the asset checksum to it in a PR (https://prometheus.io/docs/introduction/release-cycle/).
 tracks:
   main:
-    tag: "v3.16.0"
-    commit: e2e28adeee2c5883d000fc82aca6008cfbf7e96d
-    revision: 3
+    tag: "v3.17.0"
+    commit: 09044a3c117f4690a75518ae0ef591a9c7181939
+    revision: 1
     go: "1.27.5" # what upstream's release build uses (.promu.yml: go 1.27; go.mod: go 1.26.0)
     patches: patches/main # Debian's 0004 (default paths), refreshed; none of the patches that disable features
     assets:
-      web-ui: 000a45231f6dd22a5703218aad3ee11da125c8a44d1824a27670416c07531001
+      web-ui: 7ccce00ce1179e1b9efb28c82b63b6bed11b6503be9a371cb364f6be9cb84d01
   lts:
     line: "3.13" # supported until 2027-07-31
     tag: "v3.13.7"
