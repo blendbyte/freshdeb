@@ -15,9 +15,9 @@ packaging:
 
 tracks:
   main:
-    tag: "1.6.46"
-    commit: 9169bcaacbb2a11859fe6a7fc3a370a1385bf9a2
-    sha256: a2a91689bfef6b773d7c7d4ddeaf9ceaf6b765e496fe62126db04c5251d0c33e
+    tag: "1.6.47"
+    commit: 0f8c174c68401f93142aaf6bc3ce9decd1bb84dd
+    sha256: 1a8ecf423b528147f8fb7a1ef36228e09e705ca58f8f8aa2efc09e7d43b5b13e
     revision: 1
     patches: patches/main  # Debian's, without 0006-Don-t-use-embedded-Lua (the proxy uses upstream's vendor/lua)
 
