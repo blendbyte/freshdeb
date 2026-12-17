@@ -17,9 +17,9 @@ packaging:
 # Upstream supports only its latest release: one track that follows every release.
 tracks:
   main:
-    tag: "v9.3"
-    commit: a30a7ec25ed7230f438f08af3affe233de7a33bc
-    sha256: a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d
+    tag: "v9.4"
+    commit: 4998d2b821667b38e5ae705649a2d9fa226e741d
+    sha256: f3b688f50d7458cd6cfcea1200a8dad7405fe92da7036200eb7ecf42480c99be
     revision: 1
 
 build:
