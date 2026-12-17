@@ -15,9 +15,9 @@ packaging:
 
 tracks:
   main:  # every release; a new major every three months
-    tag: "v17.0.3"
-    commit: 7dece448dc40635c5cd94757a811092ce8631009
-    sha256: 0d280c62a81afe013526093d5189e343453b983493374f9f6f10d820115ebdda
+    tag: "v17.0.4"
+    commit: a6161221d8ee540e12e947f9ce8deca6acde2404
+    sha256: b9161e550ac0e361e318f76381d98c53cc42a051e88d64a5a3e11be805eee78c
     revision: 1
     go: "1.26.12"  # go.mod: toolchain go1.26.10
   lts:
