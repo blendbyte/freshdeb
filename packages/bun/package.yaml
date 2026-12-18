@@ -15,9 +15,9 @@ packaging:
 # Upstream supports only its latest release: one track that follows every release.
 tracks:
   main:
-    tag: "bun-v1.4.5"
-    commit: a7733435cf40429e3b35c36072769df2052b80f1
+    tag: "bun-v1.5.0"
+    commit: 9749a871ac9f4fec0bc51eea60116890314e5e37
     revision: 1
     assets: # also in upstream's SHASUMS256.txt
-      bun-amd64: 94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb
-      bun-arm64: 18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84
+      bun-amd64: a88270d43012c3dd0bf41f1977af753851c383b179c889ae1dba822c43533b8e
+      bun-arm64: 24f0230bcb70747cf48920197a22ba4e057d67636381a3a764b6a77f7062f159
