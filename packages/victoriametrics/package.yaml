@@ -12,9 +12,9 @@ packaging:
 # One track: the LTS lines are for the enterprise version only.
 tracks:
   main:
-    tag: "v1.158.0"
-    commit: 6d5ff24883ed5786c22948bc4fd2b5826c0de3c6
-    revision: 2
+    tag: "v1.159.0"
+    commit: 23dfa5664490cbd3ae2d62af917f91a74a06c75f
+    revision: 1
     go: "1.27.5" # what upstream's release build uses (deployment/docker: golang:1.27.3); go.mod: go 1.27.3
     patches: patches/main # Debian's test fix only; the patches that remove the web UI are dropped
 overlays:
