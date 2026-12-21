@@ -19,9 +19,9 @@ codenames: [bookworm, trixie, noble, resolute]
 
 tracks:
   main:
-    tag: "2.4.1"
-    commit: b21998ec41d4d08777f089916bf237c3ac55206c
-    revision: 3
+    tag: "2.4.2"
+    commit: 751d1f56e256f421882be8dbc263e8e3a0f0bb99
+    revision: 1
 
 overlays:
   # NEWS entry, and 1.x settings from /etc/default/postsrsd carried into
