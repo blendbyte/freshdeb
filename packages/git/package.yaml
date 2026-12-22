@@ -14,9 +14,9 @@ packaging:
 epoch: 1 # Debian's git versions carry one (1:2.39.5-…)
 tracks:
   main:
-    tag: "v2.56.1"
-    commit: 03b41523c576f26ad34085378717a0c1b287470f
-    sha256: f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f
+    tag: "v2.98.0"
+    commit: dec13ab65fd1479d0d70a320aeac692fd289dcf2
+    sha256: e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725
     revision: 1
 build:
   # git's test suite is upstream's job (5-15 min per build); tests/ and the autopkgtests are our gate.
