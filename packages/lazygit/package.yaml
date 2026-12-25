@@ -11,8 +11,8 @@ packaging:
   ref: bbd00280fcaba6dcdfe913d3442ec2e4cb4dcedc # 0.57.0+ds1-1, unstable
 tracks:
   main:
-    tag: "v0.68.0"
-    commit: 3cabfd90fd2eef7dac055785277f80218f880cd4
+    tag: "v0.69.0"
+    commit: 2edbc5edcdf0fe93cdb046454191a621ed71dcbb
     revision: 1
     go: "1.27.5" # what upstream's release build uses (release.yml: go 1.26.x; go.mod: go 1.26.0)
     patches: patches/main # empty: Debian's patches port lazygit to Debian's library packages
