@@ -28,11 +28,12 @@ config="$(lazygit --config)"
 
 echo "the UI starts on a repository, shows its changes and quits"
 repo="$(new_repo)"
-# The diff is drawn last.
-screen="$(ui_screen "$repo" +changed)"
+# The diff is drawn last. Without its "+": lazygit's own diff renderer marks
+# added lines by color only.
+screen="$(ui_screen "$repo" freshdeb-content)"
 # Single words: lazygit draws spaces as cursor movements. The file is listed
 # and its diff shown.
-for text in Files freshdeb-file.txt +changed; do
+for text in Files freshdeb-file.txt freshdeb-content; do
     [[ "$screen" == *"$text"* ]] || { echo "not on the screen: $text" >&2; cat -v <<<"$screen" >&2; exit 1; }
 done
 rm -rf "$repo"
