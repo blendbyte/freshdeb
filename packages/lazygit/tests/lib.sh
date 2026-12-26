@@ -46,6 +46,6 @@ new_repo() {
     git -C "$repo" init -q
     git -C "$repo" -c user.name=freshdeb -c user.email=test@freshdeb.invalid \
         commit -q --allow-empty -m "freshdeb test commit"
-    echo changed > "$repo/freshdeb-file.txt"
+    echo freshdeb-content > "$repo/freshdeb-file.txt"
     echo "$repo"
 }
