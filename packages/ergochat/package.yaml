@@ -15,8 +15,8 @@ packaging:
 # Upstream supports only its latest release.
 tracks:
   main:
-    tag: "v2.19.2"
-    commit: 5ae611e5eee2207f190a3dcee0e969697d4c1531
+    tag: "v2.19.3"
+    commit: 615568de4eeee854e0ce6a171d2fb76bb8c6fe8a
     revision: 1
     go: "1.26.12"  # upstream's release build: Go 1.26.5; go.mod: go 1.26
 
