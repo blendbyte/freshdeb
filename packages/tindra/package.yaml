@@ -14,9 +14,9 @@ packaging:
 # Upstream supports only its latest release: one track that follows every release.
 tracks:
   main:
-    tag: "v1.9.0"
-    commit: 36a30763f25df7dcf3affd3888314c77814757bb
+    tag: "v1.9.1"
+    commit: abdb51b01819928e75ffd83a54f633c63457b0c3
     revision: 1
     go: "1.27.5" # go.mod: go 1.27.3; upstream's release build uses go.mod's version
     assets:
-      web-ui: de6119e55a00ac555ff1437f84390406f2b6d27ace8b85146e044bd218261b1a # also in upstream's SHA256SUMS
+      web-ui: c3a2c2ccbee58b43f66b58328668218aa221302c857f8c80c5c8b7a03c4d0b2d # also in upstream's SHA256SUMS
