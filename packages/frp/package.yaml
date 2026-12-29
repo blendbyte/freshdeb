@@ -13,7 +13,7 @@ build:
   prepare: hooks/build-web.py
 tracks:
   main:
-    tag: "v0.72.1"
-    commit: e5b06c767f624883bfde83313ff244100d73630b
+    tag: "v0.73.0"
+    commit: cf5e44eaebc896deb346bee2f5f5413f929ac9fb
     revision: 1
     go: "1.26.12" # what upstream's release workflow uses (Go 1.26); go.mod: go 1.26.0
