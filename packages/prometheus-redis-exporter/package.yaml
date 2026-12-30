@@ -11,8 +11,8 @@ packaging:
   ref: 0886b3eda5585a86bb9a574d0b27111afbcece72 # 1.86.0-1, unstable
 tracks:
   main:
-    tag: "v1.100.0"
-    commit: 15d287e38f152c0c1ba395b344908dbac61bc794
+    tag: "v1.101.1"
+    commit: 124d34d5ec2656c5e24f60f2d54557cd880ae2a8
     revision: 1
     go: "1.27.5" # upstream's release build: Go 1.27 (release workflow); go.mod: go 1.26.0
 overlays:
